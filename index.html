@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabuada com Operadores de Atribuição</title>
+</head>
+<body>
+    <h2>Gerador de Tabuada</h2>
+
+    <label>Digite o número que deseja multiplicar:</label>
+    <input type="number" id="numTabuada">
+    <button onclick="gerarTabuada()">Gerar Tabuada</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        function gerarTabuada(){
+            //obtendo o valor de entrada e convertendo para número
+            let n = Number(document.getElementById("numTabuada").value);
+            let display = document.getElementById("resultado");
+
+            //inicializando a string de conteudo (vazia)
+            let conteudo = "<h3>Tabuada do " + n + "</h3>";
+
+            //laço de repetição paa calcular de 1 a 10
+            for (let i = 1; i <= 10; i++) {
+                let resultado = n;
+
+                //usando o operador de atribuição com multiplicação
+                //isso equivale a: resultado * i
+                resultado *= i;
+
+                //usando o operador de atribuição com soma para acumular o texto
+                //isso evita que novo calculo apague o anterior no html
+                conteudo += n + "x" + i + "=" + resultado + "<br>";
+
+                //exibindo o resultado final no documento 
+                display.innerHTML = conteudo;
+            }
+        }
+    </script>
+
+</body>
+</html>
